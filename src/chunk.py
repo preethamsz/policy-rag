@@ -1,6 +1,6 @@
 from pathlib import Path
 
-def chunk_text(text, size=200, overlap=40):
+def chunk_text(text, size=150, overlap=30):
     words = text.split()
     chunks = []
     start = 0
