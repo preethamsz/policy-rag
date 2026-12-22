@@ -1,0 +1,16 @@
+[
+  {"question": "How much can I spend on food per day on a work trip?", "source": "expenses.txt", "evidence": ["up to $120 USD (or local equivalent currency) per day"]},
+  {"question": "Can I claim snacks and drinks from the hotel room fridge?", "source": "expenses.txt", "evidence": ["mini bars are not allowed as a claim"]},
+  {"question": "What is the most I can pay for a hotel each night?", "source": "expenses.txt", "evidence": ["reimbursable up to $300 USD"]},
+  {"question": "Do new joiners get money to set up a desk at home?", "source": "expenses.txt", "evidence": ["new hires will receive a 1,500 USD", "New Hires- 1,500 USD"]},
+  {"question": "Will the company buy me a new mobile?", "source": "expenses.txt", "evidence": ["monthly hardware costs are not reimbursable", "Phone Devices are not reimbursable", "following items are not reimbursable: Phones"]},
+  {"question": "I lost my bill, what should I do?", "source": "expenses.txt", "evidence": ["Missing Receipt Affidavit will need to be completed"]},
+  {"question": "When can I fly business class?", "source": "expenses.txt", "evidence": ["business class is permitted when traveling"]},
+  {"question": "Can I claim my own VPN?", "source": "expenses.txt", "evidence": ["no longer reimburses personal VPN subscriptions"]},
+  {"question": "How much can I spend on books in a year?", "source": "expenses.txt", "evidence": ["Limit is set to $60/year"]},
+  {"question": "Do unused public holidays carry over to next year?", "source": "time_off.txt", "evidence": ["will not rollover to the following calendar year"]},
+  {"question": "How far ahead must I tell my manager about a planned break?", "source": "time_off.txt", "evidence": ["at least twice as many days as your planned time off"]},
+  {"question": "Do I have to tell my manager what illness I have?", "source": "time_off.txt", "evidence": ["choice of how much information to share with their manager"]},
+  {"question": "Should I share my presentation before the meeting?", "source": "remote_work.txt", "evidence": ["Provide slides and supporting videos in advance"]},
+  {"question": "When should the agenda be sent out?", "source": "remote_work.txt", "evidence": ["Meeting agendas should be shared 72 hours"]}
+]

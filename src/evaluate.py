@@ -4,6 +4,7 @@ from search import build_chunks, search
 from semantic_search import model, semantic_search
 from hybrid_search import hybrid_search, hybrid_bm25_search
 from bm25_search import build_index, bm25_search
+from rerank import rerank_search
 
 def clean(text):
     return " ".join(text.lower().split())
@@ -27,6 +28,7 @@ def evaluate(splitter, questions):
         "semantic": lambda q: semantic_search(q, chunks, vectors, 5),
         "hybrid": lambda q: hybrid_search(q, chunks, vectors, 5),
         "hybrid_bm25": lambda q: hybrid_bm25_search(q, chunks, vectors, index, 5),
+        "rerank": lambda q: rerank_search(q, chunks, vectors, 5),
     }
     all_ranks = {name: [] for name in methods}
 
