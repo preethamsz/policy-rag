@@ -138,5 +138,20 @@
     "At which stage of the planning process is the agenda required to be distributed?",
     "What is the designated timeframe for the dissemination of the agenda?",
     "By what deadline must the agenda be issued to participants?"
+  ],
+  "What is the office dress code?": [
+    "Could you kindly clarify the prescribed attire standards for the workplace?",
+    "Please provide the official guidelines regarding acceptable employee dress within the office.",
+    "I request clarification of the company's dress code policy applicable to all staff members."
+  ],
+  "How do I reset my laptop password?": [
+    "What is the established procedure for resetting the password on my laptop?",
+    "Please provide the formal steps required to reset the password for my laptop.",
+    "I request guidance on the process to reset the password associated with my laptop."
+  ],
+  "What is the salary of a junior engineer?": [
+    "Please specify the remuneration applicable to the junior engineer role.",
+    "Kindly disclose the salary range designated for a junior engineer position.",
+    "Request clarification of the compensation structure for junior engineering staff."
   ]
 }

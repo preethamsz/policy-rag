@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy RAG</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #1f2937; line-height: 1.5; }
+  h1 { margin-bottom: 4px; }
+  .note { color: #4b5563; margin-top: 0; }
+  form { display: flex; gap: 8px; margin: 24px 0; }
+  input { flex: 1; min-width: 0; padding: 12px; font-size: 16px; border: 1px solid #6b7280; border-radius: 8px; }
+  button { padding: 12px 20px; font-size: 16px; border: 0; border-radius: 8px; background: #1d4ed8; color: white; cursor: pointer; }
+  button:disabled { background: #6b7280; cursor: wait; }
+  #answer { white-space: pre-wrap; font-size: 18px; margin-bottom: 16px; }
+  #answer.error { color: #b91c1c; }
+  details { border-top: 1px solid #d1d5db; padding: 10px 0; }
+  summary { cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Policy RAG</h1>
+<p class="note">Ask about time off, expenses or meetings. Answers come from three public GitLab Handbook pages. This is an unofficial demo, and answers can be wrong, so check the passages.</p>
+
+<form id="form">
+  <input id="question" aria-label="Your question" placeholder="Can I take a vacation?" minlength="3" maxlength="300" required>
+  <button id="button">Ask</button>
+</form>
+
+<div id="answer" role="status"></div>
+<div id="passages"></div>
+
+<script>
+const form = document.getElementById("form");
+const button = document.getElementById("button");
+const answerBox = document.getElementById("answer");
+const passagesBox = document.getElementById("passages");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  button.disabled = true;
+  answerBox.className = "";
+  answerBox.textContent = "Searching the policies...";
+  passagesBox.textContent = "";
+  try {
+    const response = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: document.getElementById("question").value })
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(typeof data.detail === "string" ? data.detail : "Please check your question.");
+    }
+    answerBox.textContent = data.answer.replaceAll("**", "");
+    data.passages.forEach((passage, index) => {
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      const text = document.createElement("p");
+      summary.textContent = `Passage ${index + 1}: ${passage.source}`;
+      text.textContent = passage.text;
+      details.append(summary, text);
+      passagesBox.append(details);
+    });
+  } catch (error) {
+    answerBox.className = "error";
+    answerBox.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

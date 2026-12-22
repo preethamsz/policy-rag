@@ -7,6 +7,7 @@ from rerank import rerank_search
 load_dotenv()
 client = Groq()
 CACHE = Path("eval/rewrites.json")
+SAVE = True  # the API sets this to False so users' questions aren't stored
 
 PROMPT = """Rewrite the employee's question in 3 different ways.
 Use the formal words a company policy document would use.
@@ -24,7 +25,8 @@ def rewrite(question):
         )
         lines = response.choices[0].message.content.splitlines()
         saved[question] = [line.strip() for line in lines if line.strip()][:3]
-        CACHE.write_text(json.dumps(saved, indent=2, ensure_ascii=False), encoding="utf-8")
+        if SAVE:
+            CACHE.write_text(json.dumps(saved, indent=2, ensure_ascii=False), encoding="utf-8")
     return saved[question]
 
 def multi_search(question, chunks, vectors, top_k=5):
