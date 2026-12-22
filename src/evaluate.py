@@ -1,7 +1,8 @@
 import json
 from search import build_chunks, search
 from semantic_search import model, semantic_search
-from hybrid_search import hybrid_search
+from hybrid_search import hybrid_search, hybrid_bm25_search
+from bm25_search import build_index, bm25_search
 
 def clean(text):
     return " ".join(text.lower().split())
@@ -18,16 +19,20 @@ if __name__ == "__main__":
 
     chunks = build_chunks()
     vectors = model.encode([chunk["text"] for chunk in chunks])
-    hits = {"keyword": 0, "semantic": 0, "hybrid": 0}
+    index = build_index(chunks)
+
+    methods = {
+        "keyword": lambda q: search(q, chunks, 5),
+        "bm25": lambda q: bm25_search(q, chunks, index, 5),
+        "semantic": lambda q: semantic_search(q, chunks, vectors, 5),
+        "hybrid": lambda q: hybrid_search(q, chunks, vectors, 5),
+        "hybrid_bm25": lambda q: hybrid_bm25_search(q, chunks, vectors, index, 5),
+    }
+    hits = {name: 0 for name in methods}
 
     for q in questions:
-        if not any(clean(q["evidence"]) in clean(c["text"]) for c in chunks):
-            print("WARNING: evidence not in any chunk:", q["question"])
-        ranks = {
-            "keyword": find_rank(q["evidence"], search(q["question"], chunks, 5)),
-            "semantic": find_rank(q["evidence"], semantic_search(q["question"], chunks, vectors, 5)),
-            "hybrid": find_rank(q["evidence"], hybrid_search(q["question"], chunks, vectors, 5)),
-        }
+        ranks = {name: find_rank(q["evidence"], run(q["question"]))
+                 for name, run in methods.items()}
         print(q["question"], ranks)
         for name, rank in ranks.items():
             if rank:
