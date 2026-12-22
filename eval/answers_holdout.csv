@@ -1,0 +1,29 @@
+﻿question,answer,evidence,rank,grade,reason
+How much can I spend on food per day on a work trip?,"You can spend up to $120 USD (or local equivalent) per day on food while traveling on Company business.  
+Source: expenses.txt",up to $120 USD (or local equivalent currency) per day,1,,
+Can I claim snacks and drinks from the hotel room fridge?,"No – snacks and drinks from the hotel room fridge (mini‑bar items) are not reimbursable.  
+Source: expenses.txt",mini bars are not allowed as a claim,2,,
+What is the most I can pay for a hotel each night?,"The policy states that hotel stays are reimbursable up to **$300 USD (or equivalent local currency) per night** for standard rooms.  
+**Source:** expenses.txt",reimbursable up to $300 USD,1,,
+Do new joiners get money to set up a desk at home?,"Yes. New hires receive a 1,500 USD (or equivalent local currency) stipend to help set up their home office, including a desk.  
+Source: expenses.txt","new hires will receive a 1,500 USD OR New Hires- 1,500 USD",2,,
+Will the company buy me a new mobile?,"The policy states that actual cell phones and phone devices are not reimbursable, so the company will not purchase a new mobile for you.  
+Source: expenses.txt",monthly hardware costs are not reimbursable OR Phone Devices are not reimbursable OR following items are not reimbursable: Phones,1,,
+"I lost my bill, what should I do?","If you don’t have the receipt, you must complete a Missing Receipt Affidavit and attach it (as a PDF) to your expense submission. — expenses.txt",Missing Receipt Affidavit will need to be completed,1,,
+When can I fly business class?,"Business class is allowed only on **international flights** when you meet the “frequent‑traveler” criteria:  
+
+* You take **3 or more international trips per quarter**, and each of those trips includes **continuous flight segments of 8 hours or more** (at least 6 such segments).  
+* When those conditions are met, business‑class travel is permitted for the reasons outlined in the policy.
+
+Domestic flights do not permit business class (only the next class up below business is allowed).
+
+**Source file:** expenses.txt",business class is permitted when traveling,1,,
+Can I claim my own VPN?,No—you cannot claim a personal VPN subscription. GitLab no longer reimburses personal VPN subscriptions; you should use the company‑provided NordLayer VPN instead. Source: expenses.txt.,no longer reimburses personal VPN subscriptions,1,,
+How much can I spend on books in a year?,$60 per year. (Source: expenses.txt),Limit is set to $60/year,1,,
+Do unused public holidays carry over to next year?,No—unused public holiday balances must be used within the calendar year and will not roll over to the next year. (Source: time_off.txt),will not rollover to the following calendar year,1,,
+How far ahead must I tell my manager about a planned break?,"You need to give your manager at least twice as many days’ notice as the length of the planned break (for example, 6 business‑day notice for a 3‑day break).  
+Source: **time_off.txt**",at least twice as many days as your planned time off,1,,
+Do I have to tell my manager what illness I have?,"You are not required to disclose the specifics of your illness. Team members can choose how much medical information to share with their manager (and People Business Partner); if you prefer to keep details private, only essential leave‑date information will be shared on a need‑to‑know basis. [time_off.txt]",choice of how much information to share with their manager,2,,
+Should I share my presentation before the meeting?,Yes. The guidance says you should provide slides and supporting videos in advance of the meeting so participants can review the material beforehand. (Source: remote_work.txt),Provide slides and supporting videos in advance,2,,
+When should the agenda be sent out?,"The agenda should be sent out at least 72 hours before the meeting (with a minimum of 24 hours in advance).  
+Source: remote_work.txt",Meeting agendas should be shared 72 hours,3,,

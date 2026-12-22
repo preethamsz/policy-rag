@@ -8,9 +8,9 @@ from rewrite import multi_search
 from search import build_chunks
 from semantic_search import model
 
-OUTPUT = "eval/answers_v3.csv"
+OUTPUT = "eval/answers_holdout.csv"
 
-with open("eval/questions.json", encoding="utf-8") as file:
+with open("eval/holdout.json", encoding="utf-8") as file:
     questions = json.load(file)
 
 chunks = build_chunks(chunk_by_section)
