@@ -1,7 +1,6 @@
 import re
 from chunk import load_documents, chunk_text
 
-# Common words that say nothing about the topic
 STOP_WORDS = {"a", "an", "the", "i", "how", "do", "can", "get", "for",
               "to", "of", "in", "is", "my", "take", "and", "or", "on"}
 
@@ -9,10 +8,10 @@ def get_words(text):
     words = re.findall(r"[a-z]+", text.lower())
     return {word for word in words if word not in STOP_WORDS}
 
-def build_chunks():
+def build_chunks(splitter=chunk_text):
     all_chunks = []
     for doc in load_documents():
-        for piece in chunk_text(doc["text"]):
+        for piece in splitter(doc["text"]):
             all_chunks.append({"source": doc["source"], "text": piece})
     return all_chunks
 

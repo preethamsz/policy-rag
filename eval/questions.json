@@ -1,77 +1,19 @@
 [
-  {
-    "question": "Can I use a bank statement as proof of purchase?",
-    "source": "expenses.txt",
-    "evidence": "not an acceptable form of receipt"
-  },
-  {
-    "question": "Why was 12 days chosen for public holidays?",
-    "source": "time_off.txt",
-    "evidence": "weighted average of public holidays globally"
-  },
-  {
-    "question": "Can I take a vacation?",
-    "source": "time_off.txt",
-    "evidence": "you are free to take PTO"
-  },
-  {
-    "question": "How can a company create good culture when everyone works from home?",
-    "source": "remote_work.txt",
-    "evidence": "how to build a strong remote work culture"
-  },
-  {
-    "question": "Will the company pay the deposit for a shared office?",
-    "source": "expenses.txt",
-    "evidence": "will not cover security deposits"
-  },
-  {
-    "question": "I paid for a year of internet, how do I claim it?",
-    "source": "expenses.txt",
-    "evidence": "divide the total by 12 months"
-  },
-  {
-    "question": "Can I claim the full price if I used a gift card?",
-    "source": "expenses.txt",
-    "evidence": "only the actual out-of-pocket amount"
-  },
-  {
-    "question": "How long do I have to submit a claim?",
-    "source": "expenses.txt",
-    "evidence": "over 90 days from purchase date will not be reimbursed"
-  },
-  {
-    "question": "What if I need to buy something very expensive?",
-    "source": "expenses.txt",
-    "evidence": "needs to go through the procurement process in Zip"
-  },
-  {
-    "question": "What happens if I'm ill and can't work?",
-    "source": "time_off.txt",
-    "evidence": "may use up to 25 paid sick days"
-  },
-  {
-    "question": "A family member died, can I take leave?",
-    "source": "time_off.txt",
-    "evidence": "allowing team members to take the time they need"
-  },
-  {
-    "question": "My child is ill, can I stay home to look after them?",
-    "source": "time_off.txt",
-    "evidence": "may use up to 25 paid caregiver sick days"
-  },
-  {
-    "question": "What is the office dress code?",
-    "source": null,
-    "evidence": null
-  },
-  {
-    "question": "How do I reset my laptop password?",
-    "source": null,
-    "evidence": null
-  },
-  {
-    "question": "What is the salary of a junior engineer?",
-    "source": null,
-    "evidence": null
-  }
+  {"question": "Can I use a bank statement as proof of purchase?", "source": "expenses.txt", "evidence": ["not an acceptable form of receipt"]},
+  {"question": "Why was 12 days chosen for public holidays?", "source": "time_off.txt", "evidence": ["weighted average of public holidays globally"]},
+  {"question": "Can I take a vacation?", "source": "time_off.txt", "evidence": ["you are free to take PTO"]},
+  {"question": "How early should I send a calendar invite?", "source": "remote_work.txt", "evidence": ["send meeting invites 72 hours"]},
+  {"question": "How do I decide whether a call is really needed?", "source": "remote_work.txt", "evidence": ["ask yourself if asynchronous methods could be effectively used"]},
+  {"question": "Who should run a call when people are in different countries?", "source": "remote_work.txt", "evidence": ["nominate volunteers to host and facilitate those meetings"]},
+  {"question": "Will the company pay the deposit for a shared office?", "source": "expenses.txt", "evidence": ["will not cover security deposits"]},
+  {"question": "I paid for a year of internet, how do I claim it?", "source": "expenses.txt", "evidence": ["divide the total by 12 months", "expense internet costs monthly"]},
+  {"question": "Can I claim the full price if I used a gift card?", "source": "expenses.txt", "evidence": ["only the actual out-of-pocket amount"]},
+  {"question": "How long do I have to submit a claim?", "source": "expenses.txt", "evidence": ["over 90 days from purchase date will not be reimbursed", "submit expenses by the end of the fiscal quarter"]},
+  {"question": "What if I need to buy something very expensive?", "source": "expenses.txt", "evidence": ["needs to go through the procurement process in Zip"]},
+  {"question": "What happens if I'm ill and can't work?", "source": "time_off.txt", "evidence": ["may use up to 25 paid sick days", "who need time away to recover from illness"]},
+  {"question": "A family member died, can I take leave?", "source": "time_off.txt", "evidence": ["allowing team members to take the time they need"]},
+  {"question": "My child is ill, can I stay home to look after them?", "source": "time_off.txt", "evidence": ["may use up to 25 paid caregiver sick days", "who need time away to care for ill family members"]},
+  {"question": "What is the office dress code?", "source": null, "evidence": null},
+  {"question": "How do I reset my laptop password?", "source": null, "evidence": null},
+  {"question": "What is the salary of a junior engineer?", "source": null, "evidence": null}
 ]

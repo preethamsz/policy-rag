@@ -1,4 +1,5 @@
 import json
+from chunk import chunk_text, chunk_by_section
 from search import build_chunks, search
 from semantic_search import model, semantic_search
 from hybrid_search import hybrid_search, hybrid_bm25_search
@@ -9,17 +10,16 @@ def clean(text):
 
 def find_rank(evidence, results):
     for rank, (score, chunk) in enumerate(results, start=1):
-        if clean(evidence) in clean(chunk["text"]):
+        if any(clean(phrase) in clean(chunk["text"]) for phrase in evidence):
             return rank
     return None
 
-if __name__ == "__main__":
-    with open("eval/questions.json", encoding="utf-8") as file:
-        questions = [q for q in json.load(file) if q["evidence"]]
-
-    chunks = build_chunks()
+def evaluate(splitter, questions):
+    chunks = build_chunks(splitter)
     vectors = model.encode([chunk["text"] for chunk in chunks])
     index = build_index(chunks)
+    print("\n" + "=" * 60)
+    print("Splitter:", splitter.__name__, "| chunks:", len(chunks))
 
     methods = {
         "keyword": lambda q: search(q, chunks, 5),
@@ -28,15 +28,26 @@ if __name__ == "__main__":
         "hybrid": lambda q: hybrid_search(q, chunks, vectors, 5),
         "hybrid_bm25": lambda q: hybrid_bm25_search(q, chunks, vectors, index, 5),
     }
-    hits = {name: 0 for name in methods}
+    all_ranks = {name: [] for name in methods}
 
     for q in questions:
+        for phrase in q["evidence"]:
+            if not any(clean(phrase) in clean(c["text"]) for c in chunks):
+                print("WARNING: evidence not in any chunk:", phrase)
         ranks = {name: find_rank(q["evidence"], run(q["question"]))
                  for name, run in methods.items()}
         print(q["question"], ranks)
         for name, rank in ranks.items():
-            if rank:
-                hits[name] += 1
+            all_ranks[name].append(rank)
 
-    for name, count in hits.items():
-        print(f"{name}: found in top 5 for {count} of {len(questions)}")
+    print()
+    for name, ranks in all_ranks.items():
+        found = sum(1 for rank in ranks if rank)
+        mrr = sum(1 / rank for rank in ranks if rank) / len(ranks)
+        print(f"{name}: found {found} of {len(ranks)} | MRR {mrr:.2f}")
+
+if __name__ == "__main__":
+    with open("eval/questions.json", encoding="utf-8") as file:
+        questions = [q for q in json.load(file) if q["evidence"]]
+    evaluate(chunk_text, questions)
+    evaluate(chunk_by_section, questions)
