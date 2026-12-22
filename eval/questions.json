@@ -1,0 +1,27 @@
+[
+  {
+    "question": "Can I use a bank statement as proof of purchase?",
+    "source": "expenses.txt",
+    "evidence": "not an acceptable form of receipt"
+  },
+  {
+    "question": "Why was 12 days chosen for public holidays?",
+    "source": "time_off.txt",
+    "evidence": "weighted average of public holidays globally"
+  },
+  {
+    "question": "Can I take a vacation?",
+    "source": "time_off.txt",
+    "evidence": "you are free to take PTO"
+  },
+  {
+    "question": "How can a company create good culture when everyone works from home?",
+    "source": "remote_work.txt",
+    "evidence": "how to build a strong remote work culture"
+  },
+  {
+    "question": "What is the office dress code?",
+    "source": null,
+    "evidence": null
+  }
+]
