@@ -1,9 +1,9 @@
 from dotenv import load_dotenv
 from groq import Groq
 from chunk import chunk_by_section
+from rewrite import multi_search
 from search import build_chunks
 from semantic_search import model
-from rerank import rerank_search
 
 load_dotenv()
 client = Groq()
@@ -33,5 +33,5 @@ if __name__ == "__main__":
         question = input("\nAsk a question (or press Enter to quit): ").strip()
         if not question:
             break
-        results = rerank_search(question, chunks, vectors)
+        results = multi_search(question, chunks, vectors)
         print("\n" + answer(question, results))

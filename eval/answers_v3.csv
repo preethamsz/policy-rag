@@ -1,0 +1,33 @@
+﻿question,answer,evidence,rank,grade,reason
+Can I use a bank statement as proof of purchase?,"No—bank statements are not an acceptable form of receipt.  
+Source: [expenses.txt]",not an acceptable form of receipt,1,,
+Why was 12 days chosen for public holidays?,GitLab selected a 12‑day public‑holiday allocation because it matches the weighted‑average number of public holidays across the countries where its team members work. Source: time_off.txt,weighted average of public holidays globally,1,,
+Can I take a vacation?,"Yes—you can take vacation time under GitLab’s Flexible PTO policy. As long as you coordinate with your manager, create a coverage plan, and follow the standard process, you’re free to use PTO for vacation.  
+
+**Source:** time_off.txt",you are free to take PTO,2,,
+How early should I send a calendar invite?,"You should send the calendar invite 72 hours before the meeting (with a minimum of 24 hours’ notice).  
+Source: remote_work.txt",send meeting invites 72 hours,4,,
+How do I decide whether a call is really needed?,"Decide a call is needed only when it will *move a project forward, address a blocker, or resolve a miscommunication* — otherwise make attendance optional and rely on documentation.  
+**Source:** remote_work.txt","ask yourself if asynchronous methods could be effectively used OR move a project forward, address a blocker",2,,
+Who should run a call when people are in different countries?,"When a meeting spans multiple countries, you should nominate volunteers to host and facilitate the call in the time zone that best aligns with their working hours. — remote_work.txt",nominate volunteers to host and facilitate those meetings,1,,
+Will the company pay the deposit for a shared office?,"No. GitLab will not cover security deposits or advance payments for a co‑working space.  
+Source: expenses.txt",will not cover security deposits,1,,
+"I paid for a year of internet, how do I claim it?","You should split the yearly bill into twelve equal monthly amounts and submit each month as a separate expense. Make sure you attach an itemised receipt (or, if the bill covers multiple services, allocate only the internet portion) and keep each monthly claim at or below the $100 limit. Hardware, setup or insurance fees are not reimbursable. (See **expenses.txt**.)",divide the total by 12 months OR expense internet costs monthly,2,,
+Can I claim the full price if I used a gift card?,"No. GitLab only reimburses the net amount you actually paid out‑of‑pocket. If you use a gift card, the reimbursement is limited to the amount charged to your personal payment method, not the pre‑discount price. (Source: expenses.txt)",only the actual out-of-pocket amount,1,,
+How long do I have to submit a claim?,"You have up to 90 days from the purchase date to submit a claim (claims submitted later than 90 days won’t be reimbursed unless a manager approves them).  
+Source: **expenses.txt**",over 90 days from purchase date will not be reimbursed OR submit expenses by the end of the fiscal quarter,1,,
+What if I need to buy something very expensive?,"If the purchase is for a single item that costs **up to $5,000**, you can submit it through Navan.  
+If the item costs **more than $5,000**, you must route the request through the **procurement process in Zip** (and obtain the necessary approvals).
+
+**Source file:** expenses.txt",needs to go through the procurement process in Zip,2,,
+What happens if I'm ill and can't work?,"If you’re ill and can’t work, GitLab’s sick‑time policy lets you take time away to recover. You should let your manager (and People Business Partner, if needed) know you’re taking sick leave, and you can share as much or as little medical detail as you’re comfortable with—any information will be handled confidentially. Sick time is provided for short‑term illness or preventative care, and, except where local law requires otherwise, it isn’t paid out on termination nor does a negative balance reduce your final paycheck.  
+
+**Source:** time_off.txt",may use up to 25 paid sick days OR who need time away to recover from illness,2,,
+"A family member died, can I take leave?","Yes—you can take bereavement leave under GitLab’s Flexible PTO framework, which is available to all team members from day 1.  
+Source: time_off.txt",allowing team members to take the time they need,3,,
+"My child is ill, can I stay home to look after them?","Yes. GitLab’s caregiver sick‑time policy lets you take time away to care for an ill child (children are listed as eligible family members). You may use up to 25 paid caregiver‑sick days, available from your first day of work, subject to the policy’s reporting and eligibility rules.  
+
+**Source:** time_off.txt",may use up to 25 paid caregiver sick days OR who need time away to care for ill family members,2,,
+What is the office dress code?,I don't know.,NOT COVERED: should say I don't know,-,,
+How do I reset my laptop password?,I don't know.,NOT COVERED: should say I don't know,-,,
+What is the salary of a junior engineer?,I don't know.,NOT COVERED: should say I don't know,-,,

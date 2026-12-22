@@ -4,9 +4,11 @@ import time
 from answer import answer
 from chunk import chunk_by_section
 from evaluate import find_rank
-from rerank import rerank_search
+from rewrite import multi_search
 from search import build_chunks
 from semantic_search import model
+
+OUTPUT = "eval/answers_v3.csv"
 
 with open("eval/questions.json", encoding="utf-8") as file:
     questions = json.load(file)
@@ -14,11 +16,11 @@ with open("eval/questions.json", encoding="utf-8") as file:
 chunks = build_chunks(chunk_by_section)
 vectors = model.encode([chunk["text"] for chunk in chunks])
 
-with open("eval/answers_v1.csv", "w", encoding="utf-8-sig", newline="") as file:
+with open(OUTPUT, "w", encoding="utf-8-sig", newline="") as file:
     writer = csv.writer(file)
     writer.writerow(["question", "answer", "evidence", "rank", "grade", "reason"])
     for number, q in enumerate(questions, start=1):
-        results = rerank_search(q["question"], chunks, vectors)
+        results = multi_search(q["question"], chunks, vectors)
         if q["evidence"]:
             evidence = " OR ".join(q["evidence"])
             rank = find_rank(q["evidence"], results) or "missed"
@@ -30,4 +32,4 @@ with open("eval/answers_v1.csv", "w", encoding="utf-8-sig", newline="") as file:
         print(number, "of", len(questions), "|", q["question"])
         time.sleep(10)
 
-print("Saved to eval/answers_v1.csv")
+print("Saved to", OUTPUT)
