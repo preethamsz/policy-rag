@@ -1,7 +1,9 @@
 from dotenv import load_dotenv
 from groq import Groq
+from chunk import chunk_by_section
 from search import build_chunks
-from semantic_search import model, semantic_search
+from semantic_search import model
+from rerank import rerank_search
 
 load_dotenv()
 client = Groq()
@@ -25,8 +27,11 @@ def answer(question, results):
     return response.choices[0].message.content
 
 if __name__ == "__main__":
-    chunks = build_chunks()
+    chunks = build_chunks(chunk_by_section)
     vectors = model.encode([chunk["text"] for chunk in chunks])
-    question = input("Ask a question: ")
-    results = semantic_search(question, chunks, vectors, top_k=5)
-    print("\n" + answer(question, results))
+    while True:
+        question = input("\nAsk a question (or press Enter to quit): ").strip()
+        if not question:
+            break
+        results = rerank_search(question, chunks, vectors)
+        print("\n" + answer(question, results))

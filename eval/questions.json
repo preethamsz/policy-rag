@@ -3,7 +3,7 @@
   {"question": "Why was 12 days chosen for public holidays?", "source": "time_off.txt", "evidence": ["weighted average of public holidays globally"]},
   {"question": "Can I take a vacation?", "source": "time_off.txt", "evidence": ["you are free to take PTO"]},
   {"question": "How early should I send a calendar invite?", "source": "remote_work.txt", "evidence": ["send meeting invites 72 hours"]},
-  {"question": "How do I decide whether a call is really needed?", "source": "remote_work.txt", "evidence": ["ask yourself if asynchronous methods could be effectively used"]},
+  {"question": "How do I decide whether a call is really needed?", "source": "remote_work.txt", "evidence": ["ask yourself if asynchronous methods could be effectively used", "move a project forward, address a blocker"]},
   {"question": "Who should run a call when people are in different countries?", "source": "remote_work.txt", "evidence": ["nominate volunteers to host and facilitate those meetings"]},
   {"question": "Will the company pay the deposit for a shared office?", "source": "expenses.txt", "evidence": ["will not cover security deposits"]},
   {"question": "I paid for a year of internet, how do I claim it?", "source": "expenses.txt", "evidence": ["divide the total by 12 months", "expense internet costs monthly"]},
